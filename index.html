@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC's Café</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: Impact, Arial Black, sans-serif;
+    overflow-x:hidden;
+}
+
+/* ===== SECCIONES BASE ===== */
+.section{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* ===== ROJO (INICIO) ===== */
+.hero{
+    background: radial-gradient(circle at center, #ff1a1a 0%, #990000 40%, #1a0000 100%);
+    animation: glow 6s infinite alternate;
+}
+
+/* ===== AZUL (BOTON) ===== */
+.buy-section{
+    background: radial-gradient(circle at center, #1a75ff 0%, #003399 40%, #000d33 100%);
+    animation: glow 6s infinite alternate;
+}
+
+/* ===== VERDE (FOOTER) ===== */
+.footer{
+    background: radial-gradient(circle at center, #00cc44 0%, #006622 40%, #001a0d 100%);
+    animation: glow 6s infinite alternate;
+    color:white;
+    font-size:2rem;
+}
+
+@keyframes glow{
+    0%{filter:brightness(1);}
+    100%{filter:brightness(1.3);}
+}
+
+/* ===== PARTICULAS ===== */
+.section::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(white 2px, transparent 2px);
+    background-size: 60px 60px;
+    opacity:0.15;
+    animation: particles 20s linear infinite;
+}
+
+@keyframes particles{
+    from{background-position:0 0;}
+    to{background-position:0 600px;}
+}
+
+/* ===== CONTENIDO ===== */
+.content{
+    display:flex;
+    align-items:center;
+    gap:80px;
+    position:relative;
+    z-index:2;
+}
+
+/* ===== TEXTO 4PX ===== */
+h1{
+    font-size:4.5rem;
+    color:white;
+    -webkit-text-stroke:4px black;
+    line-height:1.2;
+}
+
+/* ===== BOTON ===== */
+.button{
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:1.5rem;
+    border:none;
+    cursor:pointer;
+    background:white;
+    color:black;
+    font-weight:bold;
+    border-radius:50px;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+.button:hover{
+    background:black;
+    color:white;
+    transform:scale(1.1);
+    box-shadow:0 0 40px cyan;
+}
+
+/* ===== IMAGEN ===== */
+.product-img{
+    width:350px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+/* ===== FLECHAS ===== */
+.arrows{
+    position:fixed;
+    top:50%;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 30px;
+    transform:translateY(-50%);
+    z-index:100;
+}
+
+.arrow{
+    width:70px;
+    height:70px;
+    background:white;
+    clip-path:polygon(0% 50%, 100% 0%, 100% 100%);
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px white;
+}
+
+.arrow:hover{
+    transform:scale(1.2);
+    box-shadow:0 0 40px yellow;
+}
+
+.arrow.right{
+    transform:rotate(180deg);
+}
+
+.arrow.right:hover{
+    transform:rotate(180deg) scale(1.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="arrows">
+    <!-- IZQUIERDA -> SECCION AZUL -->
+    <div class="arrow" onclick="scrollToSection('buy')"></div>
+
+    <!-- DERECHA -> FOOTER VERDE -->
+    <div class="arrow right" onclick="scrollToSection('footer')"></div>
+</div>
+
+<!-- SECCION ROJA -->
+<section class="section hero">
+    <div class="content">
+        <h1>¡Bienvenido<br>a FC's Café!</h1>
+        <img src="cafe.png.png" class="product-img" alt="FC's Café">
+    </div>
+</section>
+
+<!-- SECCION AZUL -->
+<section class="section buy-section" id="buy">
+    <div>
+        <h1>¡Compra tu<br>FC's Café!</h1>
+        <button class="button">COMPRAR AHORA</button>
+    </div>
+</section>
+
+<!-- SECCION VERDE -->
+<section class="section footer" id="footer">
+    <div>
+        FC's Café © 2026<br>
+        Energía • Sabor • Estilo
+    </div>
+</section>
+
+<script>
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
